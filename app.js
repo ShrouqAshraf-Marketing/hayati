@@ -5,7 +5,7 @@ const N=v=>Number(v)||0;
 const money=v=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2}).format(N(v))+' '+(S.cur==='EGP'?'ج.م':S.cur);
 const pad=n=>String(n).padStart(2,'0');
 const DOW=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const DEF={cur:'EGP',tz:'Africa/Cairo',city:'السويس',lat:29.9668,lng:32.5498,method:'egypt',asr:1,theme:'auto',hidden:[],alerts:{الفجر:true,الظهر:true,العصر:true,المغرب:true,العشاء:true},before:10,salEvery:120,wake:'10:00',sleep:'02:00',morning:'10:15',evening:'17:00',wirdTime:'16:00',wirdPages:2,favs:[],live:true,reviewTime:'01:15',workStart:'17:00',workEnd:'01:00',workDays:[0,1,2,3,4],habits:['prayers','wird','rest'],custom:[]};
+const DEF={cur:'EGP',tz:'Africa/Cairo',city:'السويس',lat:29.9668,lng:32.5498,method:'egypt',asr:1,theme:'light',hidden:[],alerts:{الفجر:true,الظهر:true,العصر:true,المغرب:true,العشاء:true},before:10,salEvery:120,wake:'10:00',sleep:'02:00',morning:'10:15',evening:'17:00',wirdTime:'16:00',wirdPages:2,favs:[],live:true,reviewTime:'01:15',workStart:'17:00',workEnd:'01:00',workDays:[0,1,2,3,4],habits:['prayers','wird','rest'],custom:[]};
 let S={...DEF};
 function nowParts(d=new Date()){let p;try{p=new Intl.DateTimeFormat('en-GB',{timeZone:S.tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d)}catch(e){S.tz='Africa/Cairo';return nowParts(d)}
 const o={};p.forEach(x=>o[x.type]=x.value);return{date:`${o.year}-${o.month}-${o.day}`,min:+o.hour*60+ +o.minute,sec:+o.second}}

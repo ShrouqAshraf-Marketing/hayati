@@ -1,4 +1,4 @@
-const C='hayati-b4fd357744',FILES=['./', 'index.html', 'app.js', 'style.css', 'manifest.webmanifest', 'icon.svg'];
+const C='hayati-6a885e37c8',FILES=['./', 'index.html', 'app.js', 'style.css', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hayati-')&&x!==C&&x!=='hayati-fonts').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
