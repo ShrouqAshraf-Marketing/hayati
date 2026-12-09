@@ -1,11 +1,11 @@
 /* layout: side rail on desktop, bottom bar on phones; "اليوم" opens with the sun's arc through the five prayers */
-:root{--bg:#fbfbf7;--card:#ffffff;--sand:#f0f1e6;--fg:#252a18;--mut:#6a7058;--line:#e4e6d6;--sage:#556b2f;--sage-soft:#eaeedc;--gold:#a8893f;--bad:#a8473a;--warn:#8f6410;--on:#ffffff;color-scheme:light;--disp:'Reem Kufi',Tahoma,sans-serif;--body:'IBM Plex Sans Arabic',Tahoma,sans-serif;--quran:'Amiri','Traditional Arabic',serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14170f;--card:#1d2116;--sand:#272c1d;--fg:#eef0e4;--mut:#a3a98f;--line:#333926;--sage:#a9bd74;--sage-soft:#2b321c;--gold:#d2b46c;--bad:#e08a7c;--warn:#dcae55;--on:#171b0e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14170f;--card:#1d2116;--sand:#272c1d;--fg:#eef0e4;--mut:#a3a98f;--line:#333926;--sage:#a9bd74;--sage-soft:#2b321c;--gold:#d2b46c;--bad:#e08a7c;--warn:#dcae55;--on:#171b0e;color-scheme:dark}
+:root{--bg:#F7F4D5;--card:#FDFCEC;--sand:#ECE9C3;--fg:#0A3323;--mut:#4F6455;--line:#DAD6AE;--sage:#0A3323;--sage-soft:#DEE5B9;--gold:#D3968C;--bad:#9C3D32;--warn:#8F6410;--on:#F7F4D5;color-scheme:light;--disp:'Aref Ruqaa','Reem Kufi',Tahoma,sans-serif;--body:'IBM Plex Sans Arabic',Tahoma,sans-serif;--quran:'Amiri','Traditional Arabic',serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1F17;--card:#10291F;--sand:#17352A;--fg:#F7F4D5;--mut:#A9B88F;--line:#21443A;--sage:#839958;--sage-soft:#1C3A2A;--gold:#D3968C;--bad:#E08A7C;--warn:#DCAE55;--on:#0A3323;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1F17;--card:#10291F;--sand:#17352A;--fg:#F7F4D5;--mut:#A9B88F;--line:#21443A;--sage:#839958;--sage-soft:#1C3A2A;--gold:#D3968C;--bad:#E08A7C;--warn:#DCAE55;--on:#0A3323;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.7 var(--body);direction:rtl}
 #app{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;max-width:1100px;margin:auto;padding-block:18px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--disp);font-weight:600;margin:0;line-height:1.4;text-wrap:balance}
+h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;line-height:1.4;text-wrap:balance}
 h1{font-size:28px}h2{font-size:18px}h3{font-size:16px}
 nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);align-self:start;display:flex;flex-direction:column;gap:2px}
 .brand{font:700 26px var(--disp);color:var(--sage);margin:0 10px 10px}.brand small{display:block;font:500 11px var(--body);letter-spacing:.3em;color:var(--gold)}
