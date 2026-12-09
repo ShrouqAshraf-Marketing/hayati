@@ -1,7 +1,5 @@
 /* layout: side rail on desktop, bottom bar on phones; "اليوم" opens with the sun's arc through the five prayers */
-:root{--bg:#F7F4D5;--card:#FDFCEC;--sand:#ECE9C3;--fg:#0A3323;--mut:#4F6455;--line:#DAD6AE;--sage:#0A3323;--sage-soft:#DEE5B9;--gold:#D3968C;--bad:#9C3D32;--warn:#8F6410;--on:#F7F4D5;color-scheme:light;--disp:'Aref Ruqaa','Reem Kufi',Tahoma,sans-serif;--body:'IBM Plex Sans Arabic',Tahoma,sans-serif;--quran:'Amiri','Traditional Arabic',serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1F17;--card:#10291F;--sand:#17352A;--fg:#F7F4D5;--mut:#A9B88F;--line:#21443A;--sage:#839958;--sage-soft:#1C3A2A;--gold:#D3968C;--bad:#E08A7C;--warn:#DCAE55;--on:#0A3323;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0A1F17;--card:#10291F;--sand:#17352A;--fg:#F7F4D5;--mut:#A9B88F;--line:#21443A;--sage:#839958;--sage-soft:#1C3A2A;--gold:#D3968C;--bad:#E08A7C;--warn:#DCAE55;--on:#0A3323;color-scheme:dark}
+:root{--bg:#F4F2E4;--card:#E6EBD2;--sand:#D8E0BC;--fg:#0A3323;--mut:#4A6050;--line:#C9D2AB;--sage:#0A3323;--sage-soft:#D3DCB1;--gold:#C98B80;--bad:#9C3D32;--warn:#8A5F0C;--on:#F4F2E4;color-scheme:light only;--disp:'Aref Ruqaa','Reem Kufi',Tahoma,sans-serif;--body:'IBM Plex Sans Arabic',Tahoma,sans-serif;--quran:'Amiri','Traditional Arabic',serif}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.7 var(--body);direction:rtl}
 #app{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;max-width:1100px;margin:auto;padding-block:18px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}

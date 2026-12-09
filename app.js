@@ -88,7 +88,7 @@ const get=id=>recs[id]&&{id,...recs[id]};
 const dayRec=(d=today())=>({t:'day',date:d,prayers:{},adhkar:{},salawat:0,tasbih:0,pages:0,...(recs['day-'+d]||{})});
 const saveDay=r=>write('day-'+r.date,r);
 const saveS=patch=>write('settings',{...S,...patch,t:'settings'});
-function applySettings(){S={...DEF,...(recs.settings||{})};const r=document.documentElement;if(S.theme==='auto')delete r.dataset.theme;else r.dataset.theme=S.theme}
+function applySettings(){S={...DEF,...(recs.settings||{})};const r=document.documentElement;r.dataset.theme='light'}
 async function boot(){
  document.documentElement.lang='ar';document.documentElement.dir='rtl';
  try{idb=await openDB();
@@ -331,7 +331,7 @@ const visible=()=>SECTIONS.filter(s=>!S.hidden.includes(s[0]));
 const icon=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 V.more=()=>`<h1>كل الأقسام</h1><div class="card">${visible().filter(s=>s[0]!=='more').map(s=>`<a class="row" style="color:inherit;text-decoration:none" href="#${s[0]}">${icon(s[2])}<span class="t">${s[1]}</span></a>`).join('')}</div>`;
 V.settings=()=>`<h1>الإعدادات والخصوصية</h1><div class="grid">
- ${card('المظهر والعملة',`<div class="form"><label>المظهر<select data-s="theme" id="s-theme">${[['auto','حسب الجهاز'],['light','فاتح'],['dark','داكن']].map(([v,l])=>`<option value="${v}" ${S.theme===v?'selected':''}>${l}</option>`).join('')}</select></label>${field('cur','العملة','text')}${field('tz','المنطقة الزمنية','text','dir="ltr"')}</div>`)}
+ ${card('المظهر والعملة',`<div class="form">${field('cur','العملة','text')}${field('tz','المنطقة الزمنية','text','dir="ltr"')}</div>`)}
  ${card('الموقع ومواقيت الصلاة',`<div class="form"><label class="wide">المدينة<select id="city">${Object.keys(CITIES).map(c=>`<option ${S.city===c?'selected':''}>${c}</option>`).join('')}${CITIES[S.city]?'':`<option selected>${esc(S.city)}</option>`}</select></label>${field('lat','خط العرض','number','step="any"')}${field('lng','خط الطول','number','step="any"')}<label>طريقة الحساب<select data-s="method" id="s-method">${Object.entries(METHODS).map(([k,m])=>`<option value="${k}" ${S.method===k?'selected':''}>${m[0]}</option>`).join('')}</select></label><label>العصر<select data-s="asr" id="s-asr"><option value="1" ${S.asr==1?'selected':''}>الجمهور</option><option value="2" ${S.asr==2?'selected':''}>الحنفي</option></select></label></div><div class="mut">تحديد الموقع التلقائي مش متاح هنا. لو برة القائمة اكتبي الإحداثيات والمنطقة الزمنية.</div>`)}
  ${card('الأقسام الظاهرة',SECTIONS.filter(s=>!FIXED.includes(s[0])).map(s=>`<label class="line" style="flex-direction:row"><input type="checkbox" id="h-${s[0]}" data-hide="${s[0]}" ${S.hidden.includes(s[0])?'':'checked'}> ${s[1]}</label>`).join(''))}
  ${card('النسخ الاحتياطي والتقارير',`${need()}<div class="line"><button data-a="backup" ${dl?'':'disabled'}>نسخة احتياطية</button><button data-a="csv" ${dl?'':'disabled'}>المعاملات Excel (CSV)</button><button data-a="pdf" ${dl?'':'disabled'}>تقرير الشهر PDF</button></div><label style="margin-top:10px">استعادة من نسخة احتياطية (ملف json)<input type="file" id="restore" accept=".json,application/json"></label>`)}
